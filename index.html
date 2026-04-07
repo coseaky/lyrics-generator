@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎵 歌词生成器</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🎵 歌词生成器</h1>
+      <p class="subtitle">输入主题，一键生成三个版本的歌词</p>
+    </header>
+
+    <div class="input-section">
+      <div class="input-group">
+        <input type="text" id="themeInput" placeholder="输入歌曲主题，如：青春恋情、分手失恋、励志、故乡..." autocomplete="off">
+        <button id="generateBtn" onclick="generateLyrics()">
+          <span class="btn-text">✨ 生成歌词</span>
+          <span class="btn-loading" style="display:none;">⏳ 生成中...</span>
+        </button>
+      </div>
+      <div class="quick-tags">
+        <span class="tag" onclick="setTheme('青春恋情')">💕 青春恋情</span>
+        <span class="tag" onclick="setTheme('分手失恋')">💔 分手失恋</span>
+        <span class="tag" onclick="setTheme('励志奋斗')">🔥 励志奋斗</span>
+        <span class="tag" onclick="setTheme('思念故乡')">🏡 思念故乡</span>
+        <span class="tag" onclick="setTheme('夏日海边')">🌊 夏日海边</span>
+        <span class="tag" onclick="setTheme('深夜孤独')">🌙 深夜孤独</span>
+        <span class="tag" onclick="setTheme('友情岁月')">🤝 友情岁月</span>
+        <span class="tag" onclick="setTheme('追梦旅途')">✈️ 追梦旅途</span>
+      </div>
+    </div>
+
+    <div id="results" class="results">
+      <div class="version-tabs">
+        <button class="tab active" onclick="switchTab('v1', this)">V1 · 经典结构</button>
+        <button class="tab" onclick="switchTab('v2', this)">V2 · 递进结构</button>
+        <button class="tab" onclick="switchTab('v3', this)">V3 · 完整结构</button>
+      </div>
+
+      <!-- 格式/语言工具栏 -->
+      <div class="lyrics-toolbar">
+        <div class="toolbar-group">
+          <span class="toolbar-label">格式</span>
+          <button class="toolbar-btn active" id="fmt-suno" onclick="switchFormat('suno')">Suno</button>
+          <button class="toolbar-btn" id="fmt-plain" onclick="switchFormat('plain')">换行</button>
+        </div>
+        <div class="toolbar-group">
+          <span class="toolbar-label">语言</span>
+          <button class="toolbar-btn active" id="lang-mandarin" onclick="switchLang('mandarin')">普通话</button>
+          <button class="toolbar-btn" id="lang-cantonese" onclick="switchLang('cantonese')">粤语</button>
+        </div>
+      </div>
+
+      <div id="v1" class="version-panel active">
+        <div class="panel-header">
+          <h2>V1 · 经典结构</h2>
+          <button class="copy-btn" onclick="copyLyrics('v1')">📋 复制歌词</button>
+        </div>
+        <pre id="v1-content" class="lyrics-content"></pre>
+      </div>
+
+      <div id="v2" class="version-panel">
+        <div class="panel-header">
+          <h2>V2 · 递进结构</h2>
+          <button class="copy-btn" onclick="copyLyrics('v2')">📋 复制歌词</button>
+        </div>
+        <pre id="v2-content" class="lyrics-content"></pre>
+      </div>
+
+      <div id="v3" class="version-panel">
+        <div class="panel-header">
+          <h2>V3 · 完整结构</h2>
+          <button class="copy-btn" onclick="copyLyrics('v3')">📋 复制歌词</button>
+        </div>
+        <pre id="v3-content" class="lyrics-content"></pre>
+      </div>
+      
+      <footer class="generator-footer">
+        <p>歌词内容由 DeepSeek 大模型生成</p>
+        <button class="settings-link" onclick="toggleSettings()">配置 API Key</button>
+      </footer>
+    </div>
+
+    <div id="settingsPanel" class="settings-panel" style="display:none; margin-top:20px;">
+      <input type="password" id="apiKeyInput" placeholder="输入 DeepSeek API Key">
+      <button onclick="saveApiKey()">保存</button>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
